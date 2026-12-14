@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>목포 소문난김치</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFFFF;
+      --surface-alt: #F3ECE0;
+      --border: #E5DAC8;
+      --ink: #1E1916;
+      --muted: #6C5F54;
+      --crimson: #B8291E;
+      --crimson-dark: #931E15;
+      --crimson-soft: rgba(184, 41, 30, 0.09);
+      --gold: #B68335;
+      --shadow: 0 10px 28px rgba(30, 25, 22, 0.07);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151210;
+        --surface: #201B18;
+        --surface-alt: #2A231F;
+        --border: #382F29;
+        --ink: #F5EFE6;
+        --muted: #ACA095;
+        --crimson: #E04F43;
+        --crimson-dark: #C43B30;
+        --crimson-soft: rgba(224, 79, 67, 0.14);
+        --gold: #D8A756;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    }
+
+    .serif {
+      font-family: 'Hahmlet', Georgia, serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #FFF9F2;
+      display: grid;
+      place-items: center;
+      font-family: 'Hahmlet', serif;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    nav.quick-nav {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    nav.quick-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav.quick-nav a:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 20px 0 12px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #231814;
+      color: #FFF9F3;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 720px) {
+      .hero-card {
+        grid-template-columns: 1.08fr 0.92fr;
+        min-height: 360px;
+      }
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 240px;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(24, 18, 15, 0.78);
+      backdrop-filter: blur(8px);
+      color: #FFE9D6;
+      border: 1px solid rgba(255, 233, 214, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-body {
+      padding: 26px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(155deg, #2A1D18 0%, #1B1310 100%);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #E3A75B;
+      text-transform: uppercase;
+    }
+
+    .hero-body h2 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-body p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #DDD0C3;
+      line-height: 1.6;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-points span {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #F6ECE1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 24px 0 8px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sec-head h3 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-head span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: var(--crimson);
+      color: #FFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .product-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .product-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .product-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .variant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .variant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .variant-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .variant-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .variant-price {
+      font-size: 13.5px;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.95);
+    }
+
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Custom Note Card */
+    .note-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .note-card label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .note-card p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .note-card textarea {
+      width: 100%;
+      min-height: 68px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+    }
+
+    /* Craft Pillars */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .craft-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .craft-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .craft-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .craft-item h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .craft-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    details.faq-item summary {
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Location */
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .info-rows {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .info-box .lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .info-box .val {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--surface-alt);
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-summary {
+      min-width: 0;
+    }
+
+    .cart-summary .count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cart-summary .total {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-copy {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--crimson);
+      color: #FFF;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 40;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal">김치</div>
+        <div class="brand-text">
+          <h1>목포 소문난김치</h1>
+          <span>100% 국내산 재료 · 수제 김치 전문</span>
+        </div>
+      </div>
+      <nav class="quick-nav">
+        <a href="#menu">메뉴</a>
+        <a href="#story">소개</a>
+        <a href="#location">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-media">
+          <img src="photo-honggat.jpg" alt="목포 소문난김치 전라도 홍갓김치" />
+          <div class="hero-badge">100% 국내산 수제</div>
+        </div>
+        <div class="hero-body">
+          <div class="hero-eyebrow">MOKPO SOMUNNAN KIMCHI</div>
+          <h2 class="serif">알싸하게 톡 쏘는<br />전라도 목포 손맛 그대로</h2>
+          <p>
+            좋은 재료에 타협 없이, 목포 산정동 작업장에서 매일 정성껏 버무립니다.
+            첫 입은 아삭하고 끝 맛은 시원하게 톡 쏘는 진짜 전라도 김치를 만나 보세요.
+          </p>
+          <div class="hero-points">
+            <span>국내산 100% 원재료</span>
+            <span>즉석판매제조가공업 정식 등록</span>
+            <span>산지 신선 포장</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="sec-head">
+        <h3 class="serif">대표 메뉴 &amp; 주문 담기</h3>
+        <span>수량을 고르면 아래 합계가 계산돼요</span>
+      </div>
+
+      <div class="menu-grid">
+        <!-- 1. 홍갓김치 -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="photo-honggat.jpg" alt="홍갓김치" />
+            <span class="product-tag">대표 인기</span>
+          </div>
+          <div class="product-content">
+            <div>
+              <h4 class="product-title">홍갓김치 (생김치)</h4>
+              <p class="product-desc">
+                줄기가 아삭하고 알싸하게 톡 쏘는 맛이 일품인 전라도식 대표 홍갓김치예요.
+              </p>
+            </div>
+            <div class="variant-list">
+              <div class="variant-row">
+                <div class="variant-info">
+                  <span class="variant-name">1kg</span>
+                  <span class="variant-price mono">16,000원</span>
+                </div>
+                <div class="qty-control">
+                  <button class="qty-btn" type="button" data-key="cart_honggat" data-delta="-1" aria-label="홍갓김치 빼기">−</button>
+                  <span class="qty-val mono" id="qty-cart_honggat">0</span>
+                  <button class="qty-btn" type="button" data-key="cart_honggat" data-delta="1" aria-label="홍갓김치 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 홍갓익은김치 -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="photo-honggat.jpg" alt="홍갓익은김치" />
+            <span class="product-tag">깊은 맛</span>
+          </div>
+          <div class="product-content">
+            <div>
+              <h4 class="product-title">홍갓익은김치 (숙성)</h4>
+              <p class="product-desc">
+                알맞게 푹 익혀 깊고 시원한 감칠맛이 도는 묵은지 스타일 홍갓김치예요.
+              </p>
+            </div>
+            <div class="variant-list">
+              <div class="variant-row">
+                <div class="variant-info">
+                  <span class="variant-name">1kg</span>
+                  <span class="variant-price mono">13,000원</span>
+                </div>
+                <div class="qty-control">
+                  <button class="qty-btn" type="button" data-key="cart_honggat_aged" data-delta="-1" aria-label="홍갓익은김치 빼기">−</button>
+                  <span class="qty-val mono" id="qty-cart_honggat_aged">0</span>
+                  <button class="qty-btn" type="button" data-key="cart_honggat_aged" data-delta="1" aria-label="홍갓익은김치 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 고구마순김치 -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="photo-gogumasoon.jpg" alt="고구마순김치" />
+            <span class="product-tag">별미 김치</span>
+          </div>
+          <div class="product-content">
+            <div>
+              <h4 class="product-title">고구마순김치</h4>
+              <p class="product-desc">
+                아작아작 씹히는 고구마순 특유의 식감과 전라도 양념이 환상적인 별미예요.
+              </p>
+            </div>
+            <div class="variant-list">
+              <div class="variant-row">
+                <div class="variant-info">
+                  <span class="variant-name">1kg</span>
+                  <span class="variant-price mono">25,000원</span>
+                </div>
+                <div class="qty-control">
+                  <button class="qty-btn" type="button" data-key="cart_gogumasoon" data-delta="-1" aria-label="고구마순김치 빼기">−</button>
+                  <span class="qty-val mono" id="qty-cart_gogumasoon">0</span>
+                  <button class="qty-btn" type="button" data-key="cart_gogumasoon" data-delta="1" aria-label="고구마순김치 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 쫄깃 무말랭이 -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="photo-mumallaengi.jpg" alt="쫄깃 무말랭이" />
+            <span class="product-tag">밥도둑</span>
+          </div>
+          <div class="product-content">
+            <div>
+              <h4 class="product-title">쫄깃 무말랭이 무침</h4>
+              <p class="product-desc">
+                꼬들꼬들하게 말린 무에 매콤달콤 감칠맛 양념을 듬뿍 버무린 밥도둑 반찬이에요.
+              </p>
+            </div>
+            <div class="variant-list">
+              <div class="variant-row">
+                <div class="variant-info">
+                  <span class="variant-name">1kg</span>
+                  <span class="variant-price mono">22,000원</span>
+                </div>
+                <div class="qty-control">
+                  <button class="qty-btn" type="button" data-key="cart_mumallaengi" data-delta="-1" aria-label="무말랭이 빼기">−</button>
+                  <span class="qty-val mono" id="qty-cart_mumallaengi">0</span>
+                  <button class="qty-btn" type="button" data-key="cart_mumallaengi" data-delta="1" aria-label="무말랭이 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 톳무침 -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="photo-tot.jpg" alt="톳무침" />
+            <span class="product-tag">바다 나물</span>
+          </div>
+          <div class="product-content">
+            <div>
+              <h4 class="product-title">바다향 톳무침</h4>
+              <p class="product-desc">
+                오독오독 씹히는 바다의 맛! 신선한 톳에 입맛 살려주는 특제 양념을 버무렸어요.
+              </p>
+            </div>
+            <div class="variant-list">
+              <div class="variant-row">
+                <div class="variant-info">
+                  <span class="variant-name">1kg</span>
+                  <span class="variant-price mono">20,000원</span>
+                </div>
+                <div class="qty-control">
+                  <button class="qty-btn" type="button" data-key="cart_tot" data-delta="-1" aria-label="톳무침 빼기">−</button>
+                  <span class="qty-val mono" id="qty-cart_tot">0</span>
+                  <button class="qty-btn" type="button" data-key="cart_tot" data-delta="1" aria-label="톳무침 담기">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note-card">
+        <label for="order-note">별도 문의 · 요청 메모</label>
+        <p>맵기 조절이나 희망 배송일, 대량 주문 등 요청 사항을 적어 두시면 주문서에 함께 담겨요.</p>
+        <textarea id="order-note" placeholder="예: 조금 덜 맵게 해 주세요 / 목요일까지 발송 희망"></textarea>
+      </div>
+
+      <div class="note-card" id="order-preview-box" style="display:none;">
+        <label>주문서 미리보기 (길게 눌러 복사할 수 있어요)</label>
+        <pre id="order-preview-text" style="margin:0;white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.6;background:var(--surface-alt);padding:12px;border-radius:12px;border:1px solid var(--border);user-select:text;-webkit-user-select:text;"></pre>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="sec-head">
+        <h3 class="serif">소문난김치의 세 가지 약속</h3>
+        <span>전라도 밥상의 기본</span>
+      </div>
+      <div class="craft-grid">
+        <div class="craft-item">
+          <div class="craft-num mono">01 · INGREDIENTS</div>
+          <h4>100% 국내산 재료</h4>
+          <p>고춧가루부터 마늘, 생강, 젓갈까지 믿을 수 있는 국내산 농산물만 엄선해 씁니다.</p>
+        </div>
+        <div class="craft-item">
+          <div class="craft-num mono">02 · HANDMADE</div>
+          <h4>목포 산정동 수제 제조</h4>
+          <p>기계에 맡기지 않고 전라도식 비율로 양념을 맞춰 손으로 정성껏 버무립니다.</p>
+        </div>
+        <div class="craft-item">
+          <div class="craft-num mono">03 · FRESHNESS</div>
+          <h4>신선한 포장 발송</h4>
+          <p>물러지지 않고 아삭한 식감이 살아 있도록 꼼꼼하게 밀봉해 보내 드립니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h3 class="serif">보관 및 맛있게 드시는 법</h3>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>받자마자 바로 먹어도 되나요?</summary>
+          <p>네, 갓 담근 신선한 상태 그대로 바로 드셔도 아삭하고 맛있습니다. 알싸하게 익은 맛을 좋아하시면 실온에서 반나절~하루 정도 두셨다가 김치냉장고에 넣어 숙성해 주세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>보관은 어떻게 하는 게 좋나요?</summary>
+          <p>수령 즉시 냉장(0~4℃) 또는 김치냉장고에 보관해 주세요. 양념이 골고루 잠기도록 눌러 두시면 오래도록 시원한 맛을 유지할 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="sec-head">
+        <h3 class="serif">매장 정보 &amp; 오시는 길</h3>
+        <span>전남 목포시 산정동</span>
+      </div>
+      <div class="location-card">
+        <div class="info-rows">
+          <div class="info-box">
+            <div class="lbl">상호</div>
+            <div class="val">목포소문난김치</div>
+          </div>
+          <div class="info-box">
+            <div class="lbl">주소</div>
+            <div class="val">전라남도 목포시 청호로 105, 1층 (산정동)</div>
+          </div>
+          <div class="info-box">
+            <div class="lbl">업태</div>
+            <div class="val">즉석판매제조가공업 · 통신판매업</div>
+          </div>
+          <div class="info-box">
+            <div class="lbl">문의 전화</div>
+            <div class="val">010-2039-7622</div>
+          </div>
+        </div>
+
+        <iframe
+          class="map-frame"
+          src="https://maps.google.com/maps?q=34.801648,126.378477&z=15&output=embed"
+          title="목포소문난김치 위치 지도">
+        </iframe>
+
+        <div class="link-row">
+          <a class="btn-outline" href="https://maps.google.com/?q=34.801648,126.378477">지도 앱으로 열기</a>
+          <a class="btn-outline" href="tel:01020397622">전화 걸기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="cart-summary">
+        <div class="count" id="cart-count">담은 상품 0개</div>
+        <div class="total mono" id="cart-total">0원</div>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-copy" type="button" id="copy-order-btn">주문서 보기</button>
+        <a class="btn-primary" href="tel:01020397622">전화 주문</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const ITEMS = [
+        { key: "cart_honggat", name: "홍갓김치(생김치) 1kg", price: 16000 },
+        { key: "cart_honggat_aged", name: "홍갓익은김치 1kg", price: 13000 },
+        { key: "cart_gogumasoon", name: "고구마순김치 1kg", price: 25000 },
+        { key: "cart_mumallaengi", name: "쫄깃 무말랭이 1kg", price: 22000 },
+        { key: "cart_tot", name: "바다향 톳무침 1kg", price: 20000 }
+      ];
+      const NOTE_KEY = "mokpo_cart_note";
+
+      function getQty(key) {
+        const raw = localStorage.getItem(key);
+        const num = parseInt(raw || "0", 10);
+        return Number.isFinite(num) && num > 0 ? num : 0;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function buildOrderText() {
+        const lines = ["[목포 소문난김치 주문]"];
+        let total = 0;
+        ITEMS.forEach((item) => {
+          const q = getQty(item.key);
+          if (q > 0) {
+            const sub = q * item.price;
+            total += sub;
+            lines.push("- " + item.name + " × " + q + " (" + sub.toLocaleString("ko-KR") + "원)");
+          }
+        });
+        if (total === 0) return "";
+        lines.push("합계: " + total.toLocaleString("ko-KR") + "원");
+        const note = (localStorage.getItem(NOTE_KEY) || "").trim();
+        if (note) lines.push("요청 메모: " + note);
+        return lines.join("\n");
+      }
+
+      function render() {
+        let count = 0;
+        let total = 0;
+        ITEMS.forEach((item) => {
+          const q = getQty(item.key);
+          const qtyEl = document.getElementById("qty-" + item.key);
+          if (qtyEl) qtyEl.textContent = String(q);
+          count += q;
+          total += q * item.price;
+        });
+        document.getElementById("cart-count").textContent = "담은 상품 " + count + "개";
+        document.getElementById("cart-total").textContent = total.toLocaleString("ko-KR") + "원";
+      }
+
+      document.querySelectorAll(".qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          const delta = parseInt(btn.dataset.delta, 10);
+          const next = Math.max(0, getQty(key) + delta);
+          localStorage.setItem(key, String(next));
+          render();
+        });
+      });
+
+      const noteEl = document.getElementById("order-note");
+      noteEl.value = localStorage.getItem(NOTE_KEY) || "";
+      noteEl.addEventListener("input", () => {
+        localStorage.setItem(NOTE_KEY, noteEl.value);
+        render();
+      });
+
+      document.getElementById("copy-order-btn").addEventListener("click", () => {
+        const text = buildOrderText();
+        if (!text) {
+          showToast("먼저 김치를 1개 이상 담아 주세요");
+          return;
+        }
+        const previewBox = document.getElementById("order-preview-box");
+        const previewText = document.getElementById("order-preview-text");
+        previewText.textContent = text;
+        previewBox.style.display = "block";
+        previewBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
